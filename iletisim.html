@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>İletişim</title>
+</head>
+<body>
+
+  <header>
+    <h1>Kişisel Sitem</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>İletişim Formu</h2>
+
+      <form>
+        <p>
+          <label for="ad">Adınız:</label><br>
+          <input type="text" id="ad" name="ad" required minlength="3">
+        </p>
+
+        <p>
+          <label for="eposta">E-posta:</label><br>
+          <input type="email" id="eposta" name="eposta" required>
+        </p>
+
+        <p>
+          <label for="kullanici">Kullanıcı Adı:</label><br>
+          <input type="text" id="kullanici" name="kullanici" pattern="[a-z0-9]{3,12}" title="Sadece küçük harf ve rakam kullanın (3-12 karakter)" required>
+        </p>
+
+        <p>
+          <label for="konu">Konu:</label><br>
+          <select id="konu" name="konu" required>
+            <option value="">Seçiniz</option>
+            <option value="oneri">Öneri</option>
+            <option value="soru">Soru</option>
+            <option value="diger">Diğer</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="tarih">Tarih:</label><br>
+          <input type="date" id="tarih" name="tarih">
+        </p>
+
+        <p>
+          <label for="puan">Siteye Puanınız (1-10):</label><br>
+          <input type="number" id="puan" name="puan" min="1" max="10">
+        </p>
+
+        <p>Bana nasıl ulaştınız?</p>
+        <p>
+          <input type="radio" id="okul" name="ulasim" value="okul" required>
+          <label for="okul">Okuldan</label><br>
+
+          <input type="radio" id="internet" name="ulasim" value="internet">
+          <label for="internet">İnternetten</label><br>
+
+          <input type="radio" id="arkadas" name="ulasim" value="arkadas">
+          <label for="arkadas">Arkadaş tavsiyesi</label>
+        </p>
+
+        <p>
+          <label for="mesaj">Mesajınız:</label><br>
+          <textarea id="mesaj" name="mesaj" rows="5" cols="30" required maxlength="500"></textarea>
+        </p>
+
+        <p>
+          <button type="submit">Gönder</button>
+          <button type="reset">Temizle</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>2026 - Kişisel Site Ödevi</p>
+  </footer>
+
+</body>
+</html>

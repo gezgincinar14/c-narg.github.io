@@ -1,26 +1,74 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kişisel web sitemin ana sayfası">
-    <title>Ana Sayfa | Kişisel Sitem</title>
+  <meta charset="UTF-8">
+  <title>Ana Sayfa</title>
 </head>
 <body>
-    <!-- Ortak Menü -->
-    <ul>
-        <li><a href="index.html">Ana Sayfa</a></li>
-        <li><a href="hakkimda.html">Hakkımda</a></li>
-        <li><a href="hobiler.html">Hobilerim</a></li>
-    </ul>
-    <hr>
 
-    <!-- Ana İçerik -->
-    <h1>Kişisel Web Siteme Hoş Geldiniz!</h1>
-    <p>
-        Merhaba! Bu web sitesini <strong>Web Tabanlı Uygulama Geliştirme</strong> dersi kapsamında 
-        hazırladım. Üstteki menüyü kullanarak hakkımda daha fazla bilgi edinebilir, 
-        hedeflerimi inceleyebilir ve hobilerime göz atabilirsiniz.
-    </p>
+  <header>
+    <h1>Kişisel Sitem</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Hakkımda</h2>
+      <article>
+        <h3>Neler Yapıyorum?</h3>
+        <p>Bilişim bölümünde okuyorum. Web tasarım, yazılım ve oyunlarla ilgileniyorum.</p>
+      </article>
+
+      <article>
+        <h3>Hobilerim</h3>
+        <p>Boş zamanlarımda basketbol oynuyorum, müzik dinliyorum ve bilgisayar oyunları oynuyorum.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Sevdiğim Oyunlar</h2>
+      <table>
+        <caption>Oynadığım Oyunlar Listesi</caption>
+        <thead>
+          <tr>
+            <th>Tür</th>
+            <th>Oyun</th>
+            <th>Platform</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2">Spor / Yarış</td>
+            <td>Rocket League</td>
+            <td>PC</td>
+          </tr>
+          <tr>
+            <td>NBA 2K</td>
+            <td>PS4</td>
+          </tr>
+          <tr>
+            <td>Macera</td>
+            <td>Red Dead Redemption 2</td>
+            <td>PC</td>
+          </tr>
+          <tr>
+            <td>Hayatta Kalma</td>
+            <td>Minecraft</td>
+            <td>PC</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>2026 - Kişisel Site Ödevi</p>
+  </footer>
+
 </body>
 </html>
