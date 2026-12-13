@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Teker &amp; Zincir Bisiklet bakım randevusu formu">
+  <title>Bakım Randevusu | Teker &amp; Zincir Bisiklet</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="ust-bar">
+    <div class="ic">
+      <a class="marka" href="index.html">
+        <img src="img/logo.svg" alt="Teker &amp; Zincir logosu">
+        <strong>Teker &amp; Zincir</strong>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="urunler.html">Ürünler</a></li>
+          <li><a href="randevu.html" class="aktif">Randevu</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Bakım Randevusu</h1>
+    <p>Formu doldurun, <strong>Hesapla ve Gönder</strong> butonuna basın. Toplam ücret aşağıda görünecek.
+      <span class="zorunlu">*</span> işaretli alanlar zorunludur.</p>
+
+    <form id="randevuFormu" class="form-kutusu" novalidate>
+
+      <div class="iki-sutun">
+        <div class="alan">
+          <label class="baslik" for="adSoyad">Ad Soyad <span class="zorunlu">*</span></label>
+          <input type="text" id="adSoyad" name="adSoyad" placeholder="Örn. Ayşe Yılmaz">
+        </div>
+        <div class="alan">
+          <label class="baslik" for="telefon">Telefon <span class="zorunlu">*</span></label>
+          <input type="tel" id="telefon" name="telefon" placeholder="05xx xxx xx xx">
+        </div>
+      </div>
+
+      <div class="alan">
+        <label class="baslik" for="hizmet">Bakım Hizmeti <span class="zorunlu">*</span></label>
+        <select id="hizmet" name="hizmet">
+          <option value="" data-fiyat="0">Hizmet seçiniz</option>
+          <option value="Periyodik Bakım" data-fiyat="650">Periyodik Bakım - 650 TL</option>
+          <option value="Fren ve Vites Ayarı" data-fiyat="400">Fren ve Vites Ayarı - 400 TL</option>
+          <option value="Lastik ve İç Lastik Değişimi" data-fiyat="350">Lastik ve İç Lastik Değişimi - 350 TL</option>
+          <option value="Elektrikli Bisiklet Bakımı" data-fiyat="950">Elektrikli Bisiklet Bakımı - 950 TL</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend>Bisikletinizin Türü <span class="zorunlu">*</span></legend>
+        <label class="secenek"><input type="radio" name="tur" value="Şehir"> Şehir</label>
+        <label class="secenek"><input type="radio" name="tur" value="Dağ"> Dağ</label>
+        <label class="secenek"><input type="radio" name="tur" value="Yol"> Yol</label>
+        <label class="secenek"><input type="radio" name="tur" value="Çocuk"> Çocuk</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ekstra Hizmetler</legend>
+        <label class="secenek"><input type="checkbox" name="ekstra" value="Yıkama ve Cilalama" data-fiyat="150"> Yıkama ve cilalama (+150 TL)</label>
+        <label class="secenek"><input type="checkbox" name="ekstra" value="Zincir Değişimi" data-fiyat="300"> Zincir değişimi (+300 TL)</label>
+        <label class="secenek"><input type="checkbox" name="ekstra" value="Adresten Alıp Getirme" data-fiyat="200" data-tek="1"> Adresten alıp getirme (+200 TL, tek sefer)</label>
+      </fieldset>
+
+      <div class="iki-sutun">
+        <div class="alan">
+          <label class="baslik" for="adet">Bisiklet Sayısı <span class="zorunlu">*</span></label>
+          <input type="number" id="adet" name="adet" min="1" max="10" value="1">
+        </div>
+        <div class="alan">
+          <label class="baslik" for="tarih">Randevu Tarihi <span class="zorunlu">*</span></label>
+          <input type="date" id="tarih" name="tarih">
+        </div>
+        <div class="alan">
+          <label class="baslik" for="saat">Saat <span class="zorunlu">*</span></label>
+          <select id="saat" name="saat">
+            <option value="">Seçiniz</option>
+            <option>09:00</option>
+            <option>11:00</option>
+            <option>13:00</option>
+            <option>15:00</option>
+            <option>17:00</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="alan">
+        <label class="baslik" for="not">Arıza / Not</label>
+        <textarea id="not" name="not" rows="3" placeholder="Örn. arka fren ses yapıyor"></textarea>
+      </div>
+
+      <div class="butonlar">
+        <button type="submit" class="btn">Hesapla ve Gönder</button>
+        <button type="reset" class="btn ikincil">Temizle</button>
+      </div>
+
+      <!-- Sonucun yazılacağı alan -->
+      <output id="sonuc" class="sonuc" for="hizmet adet" aria-live="polite"></output>
+    </form>
+  </main>
+
+  <div id="toast" class="toast" role="alert"></div>
+
+  <footer>
+    <p class="hazirlayan">Hazırlayan: Çınar</p>
+    <p>&copy; 2026 Teker &amp; Zincir Bisiklet (hayali işletme, ödev projesidir)</p>
+  </footer>
+
+  <script src="js/randevu.js"></script>
+</body>
+</html>

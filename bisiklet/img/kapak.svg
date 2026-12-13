@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380">
+  <defs>
+    <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb47a"/><stop offset="1" stop-color="#ffe3c9"/></linearGradient>
+  </defs>
+  <rect width="900" height="380" fill="url(#gok)"/>
+  <circle cx="700" cy="120" r="60" fill="#fff3a6"/>
+  <path d="M0 260 L150 150 L280 230 L420 120 L580 240 L720 160 L900 250 V380 H0Z" fill="#c0603f" opacity="0.55"/>
+  <path d="M0 290 Q200 230 420 280 T900 270 V380 H0Z" fill="#2e8b57"/>
+  <rect y="315" width="900" height="65" fill="#1f2d3d"/>
+  <path d="M0 348 H900" stroke="#fff6ef" stroke-width="4" stroke-dasharray="40 30"/>
+  <g transform="translate(300 170) scale(1.6)">
+    <g fill="none" stroke="#1f2d3d" stroke-width="7"><circle cx="50" cy="85" r="32"/><circle cx="150" cy="85" r="32"/></g>
+    <g fill="none" stroke="#e4572e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 85 L90 85 L75 45 Z"/><path d="M90 85 L135 45 L75 45"/><path d="M135 45 L150 85"/><path d="M75 45 L70 32"/><path d="M135 45 L130 28 L145 26"/>
+    </g>
+    <path d="M60 30 L82 30" stroke="#1f2d3d" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="90" cy="85" r="7" fill="#1f2d3d"/>
+  </g>
+  <text x="40" y="70" font-family="Segoe UI, Arial" font-weight="800" font-size="44" fill="#1f2d3d">Yola hazır mısın?</text>
+  <text x="40" y="108" font-family="Segoe UI, Arial" font-size="24" fill="#1f2d3d">Satış · Bakım · Onarım</text>
+</svg>
