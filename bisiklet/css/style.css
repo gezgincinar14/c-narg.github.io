@@ -84,7 +84,7 @@ h2 { border-left: 5px solid var(--ana-renk); padding-left: 10px; margin-top: 32p
   padding: 12px;
   text-align: center;
 }
-.mini-kart img { width: 70px; height: 70px; margin: 0 auto 6px; }
+.mini-kart img { width: 90px; height: 70px; object-fit: contain; margin: 0 auto 6px; }
 .mini-kart .etiket {
   display: inline-block;
   background: var(--ana-renk);
@@ -146,7 +146,7 @@ h2 { border-left: 5px solid var(--ana-renk); padding-left: 10px; margin-top: 32p
   display: flex;
   flex-direction: column;
 }
-.urun-karti img { width: 100%; height: 160px; object-fit: contain; background: #fdeee4; padding: 10px; }
+.urun-karti img { width: 100%; height: 180px; object-fit: contain; background: #fff; padding: 10px; }
 .urun-karti .govde { padding: 12px 14px 16px; flex: 1; display: flex; flex-direction: column; }
 .urun-karti h3 { margin: 0 0 4px; }
 .urun-karti p { margin: 0 0 10px; color: var(--gri); font-size: 0.95rem; flex: 1; }
