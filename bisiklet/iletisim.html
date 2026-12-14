@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Teker &amp; Zincir Bisiklet iletişim bilgileri, harita ve bakım randevusu formu">
+  <title>İletişim | Teker &amp; Zincir Bisiklet</title>
+  <link rel="icon" href="resimler/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="ust-bar">
+    <div class="ic">
+      <a class="marka" href="index.html">
+        <img src="resimler/logo.svg" alt="Teker &amp; Zincir logosu" width="44" height="44">
+        <strong>Teker &amp; Zincir</strong>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="urunler.html">Ürünler</a></li>
+          <li><a href="iletisim.html" class="aktif">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>İletişim</h1>
+
+    <section>
+      <h2>Bakım Randevusu</h2>
+      <p>Formu doldurun, <strong>Hesapla ve Gönder</strong> butonuna basın. Toplam ücret aşağıda görünecek.
+        <span class="zorunlu">*</span> işaretli alanlar zorunludur.</p>
+
+      <!-- Zorunlu alanları tarayıcı kontrol eder (required, pattern, min, max).
+           Hepsi doğruysa hesapla() çalışır, "return false" sayfanın yenilenmesini engeller. -->
+      <form id="randevuFormu" class="form-kutusu" onsubmit="hesapla(); return false;">
+
+        <div class="iki-sutun">
+          <div class="alan">
+            <label class="baslik" for="adSoyad">Ad Soyad <span class="zorunlu">*</span></label>
+            <input type="text" id="adSoyad" name="adSoyad" placeholder="Örn. Ayşe Yılmaz" required minlength="3">
+          </div>
+          <div class="alan">
+            <label class="baslik" for="telefon">Telefon <span class="zorunlu">*</span></label>
+            <input type="tel" id="telefon" name="telefon" placeholder="05xxxxxxxxx" required
+                   pattern="0[0-9]{10}" title="0 ile başlayan 11 haneli numara yazınız. Örn. 05551234567">
+          </div>
+        </div>
+
+        <div class="alan">
+          <label class="baslik" for="eposta">E-posta <span class="zorunlu">*</span></label>
+          <input type="email" id="eposta" name="eposta" placeholder="ornek@mail.com" required>
+        </div>
+
+        <div class="alan">
+          <label class="baslik" for="hizmet">Bakım Hizmeti <span class="zorunlu">*</span></label>
+          <!-- Seçeneklerin value değeri hizmetin fiyatıdır -->
+          <select id="hizmet" name="hizmet" required>
+            <option value="">Hizmet seçiniz</option>
+            <option value="650">Periyodik Bakım - 650 TL</option>
+            <option value="400">Fren ve Vites Ayarı - 400 TL</option>
+            <option value="350">Lastik ve İç Lastik Değişimi - 350 TL</option>
+            <option value="950">Elektrikli Bisiklet Bakımı - 950 TL</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>Bisikletinizin Türü <span class="zorunlu">*</span></legend>
+          <input type="radio" id="turSehir" name="tur" value="Şehir" required>
+          <label for="turSehir">Şehir</label><br>
+          <input type="radio" id="turDag" name="tur" value="Dağ">
+          <label for="turDag">Dağ</label><br>
+          <input type="radio" id="turYol" name="tur" value="Yol">
+          <label for="turYol">Yol</label><br>
+          <input type="radio" id="turCocuk" name="tur" value="Çocuk">
+          <label for="turCocuk">Çocuk</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ekstra Hizmetler</legend>
+          <input type="checkbox" id="yikama" name="yikama" value="150">
+          <label for="yikama">Yıkama ve cilalama (+150 TL)</label><br>
+          <input type="checkbox" id="zincir" name="zincir" value="300">
+          <label for="zincir">Zincir değişimi (+300 TL)</label><br>
+          <input type="checkbox" id="getirme" name="getirme" value="200">
+          <label for="getirme">Adresten alıp getirme (+200 TL, tek sefer)</label>
+        </fieldset>
+
+        <div class="iki-sutun">
+          <div class="alan">
+            <label class="baslik" for="adet">Bisiklet Sayısı <span class="zorunlu">*</span></label>
+            <input type="number" id="adet" name="adet" min="1" max="10" value="1" required>
+          </div>
+          <div class="alan">
+            <label class="baslik" for="tarih">Randevu Tarihi <span class="zorunlu">*</span></label>
+            <input type="date" id="tarih" name="tarih" min="2026-01-01" required>
+          </div>
+          <div class="alan">
+            <label class="baslik" for="saat">Saat <span class="zorunlu">*</span></label>
+            <select id="saat" name="saat" required>
+              <option value="">Seçiniz</option>
+              <option>09:00</option>
+              <option>11:00</option>
+              <option>13:00</option>
+              <option>15:00</option>
+              <option>17:00</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="alan">
+          <label class="baslik" for="not">Arıza / Not</label>
+          <textarea id="not" name="not" rows="3" maxlength="300" placeholder="Örn. arka fren ses yapıyor"></textarea>
+        </div>
+
+        <div class="butonlar">
+          <button type="submit" class="btn">Hesapla ve Gönder</button>
+          <button type="reset" class="btn ikincil">Temizle</button>
+        </div>
+      </form>
+
+      <!-- Sonuç tablosu: Hesapla butonuna basınca doldurulur -->
+      <h3>Randevu Özeti</h3>
+      <table class="tablo">
+        <caption>Randevu bilgileriniz ve toplam ücret</caption>
+        <tr>
+          <th>Ad Soyad</th>
+          <td id="sonucAd">-</td>
+        </tr>
+        <tr>
+          <th>E-posta</th>
+          <td id="sonucEposta">-</td>
+        </tr>
+        <tr>
+          <th>Bisiklet Türü</th>
+          <td id="sonucTur">-</td>
+        </tr>
+        <tr>
+          <th>Randevu</th>
+          <td id="sonucTarih">-</td>
+        </tr>
+        <tr>
+          <th>Bakım Ücreti</th>
+          <td id="sonucHizmet">-</td>
+        </tr>
+        <tr>
+          <th>Ekstralar</th>
+          <td id="sonucEkstra">-</td>
+        </tr>
+        <tr class="toplam">
+          <th>Toplam</th>
+          <td id="sonucToplam">-</td>
+        </tr>
+      </table>
+      <p id="mesaj"></p>
+    </section>
+
+    <section>
+      <h2>Adresimiz</h2>
+      <ul class="bilgi-listesi">
+        <li><span class="simge" aria-hidden="true">📍</span> Pedal Sokak No: 19, Merkez</li>
+        <li><span class="simge" aria-hidden="true">📞</span> <a href="tel:+905550001919">0555 000 19 19</a></li>
+        <li><span class="simge" aria-hidden="true">🕘</span> Hafta içi 09:00 - 19:00, Cumartesi 10:00 - 17:00 (Pazar kapalı)</li>
+      </ul>
+      <!-- Gömülü harita -->
+      <iframe class="harita" src="https://www.google.com/maps?q=K%C4%B1z%C4%B1lay+Meydan%C4%B1,+Ankara&amp;z=15&amp;output=embed"
+              width="600" height="300" title="Teker &amp; Zincir Bisiklet konumu" loading="lazy"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    <p class="hazirlayan">Hazırlayan: Çınar Rüzgar Gezgin</p>
+    <p>&copy; 2026 Teker &amp; Zincir Bisiklet (hayali işletme, ödev projesidir)</p>
+  </footer>
+
+  <script>
+    function hesapla() {
+      // Formdaki değerleri al
+      let ad = document.getElementById('adSoyad').value;
+      let eposta = document.getElementById('eposta').value;
+      let hizmet = Number(document.getElementById('hizmet').value);
+      let adet = Number(document.getElementById('adet').value);
+      let tarih = document.getElementById('tarih').value;
+      let saat = document.getElementById('saat').value;
+
+      // Seçilen bisiklet türünü bul
+      let tur = '';
+      if (document.getElementById('turSehir').checked) { tur = 'Şehir'; }
+      if (document.getElementById('turDag').checked) { tur = 'Dağ'; }
+      if (document.getElementById('turYol').checked) { tur = 'Yol'; }
+      if (document.getElementById('turCocuk').checked) { tur = 'Çocuk'; }
+
+      // Ekstra hizmetler (yıkama ve zincir her bisiklet için, getirme tek sefer)
+      let ekstra = 0;
+      if (document.getElementById('yikama').checked) { ekstra = ekstra + 150 * adet; }
+      if (document.getElementById('zincir').checked) { ekstra = ekstra + 300 * adet; }
+      if (document.getElementById('getirme').checked) { ekstra = ekstra + 200; }
+
+      let bakimUcreti = hizmet * adet;
+      let toplam = bakimUcreti + ekstra;
+
+      // Sonuç tablosuna yaz
+      document.getElementById('sonucAd').textContent = ad;
+      document.getElementById('sonucEposta').textContent = eposta;
+      document.getElementById('sonucTur').textContent = tur + ' bisikleti (' + adet + ' adet)';
+      document.getElementById('sonucTarih').textContent = tarih + ' saat ' + saat;
+      document.getElementById('sonucHizmet').textContent = bakimUcreti + ' TL';
+      document.getElementById('sonucEkstra').textContent = ekstra + ' TL';
+      document.getElementById('sonucToplam').textContent = toplam + ' TL';
+      document.getElementById('mesaj').textContent = 'Teşekkürler ' + ad + ', randevu talebiniz alındı. Sizi arayacağız.';
+    }
+  </script>
+</body>
+</html>
