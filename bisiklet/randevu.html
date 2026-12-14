@@ -31,57 +31,68 @@
     <p>Formu doldurun, <strong>Hesapla ve Gönder</strong> butonuna basın. Toplam ücret aşağıda görünecek.
       <span class="zorunlu">*</span> işaretli alanlar zorunludur.</p>
 
-    <form id="randevuFormu" class="form-kutusu" novalidate>
+    <!-- Zorunlu alanları tarayıcı kontrol eder (required, pattern, min, max).
+         Hepsi doğruysa hesapla() çalışır, "return false" sayfanın yenilenmesini engeller. -->
+    <form id="randevuFormu" class="form-kutusu" onsubmit="hesapla(); return false;">
 
       <div class="iki-sutun">
         <div class="alan">
           <label class="baslik" for="adSoyad">Ad Soyad <span class="zorunlu">*</span></label>
-          <input type="text" id="adSoyad" name="adSoyad" placeholder="Örn. Ayşe Yılmaz">
+          <input type="text" id="adSoyad" name="adSoyad" placeholder="Örn. Ayşe Yılmaz" required minlength="3">
         </div>
         <div class="alan">
           <label class="baslik" for="telefon">Telefon <span class="zorunlu">*</span></label>
-          <input type="tel" id="telefon" name="telefon" placeholder="05xx xxx xx xx">
+          <input type="tel" id="telefon" name="telefon" placeholder="05xxxxxxxxx" required
+                 pattern="0[0-9]{10}" title="0 ile başlayan 11 haneli numara yazınız. Örn. 05551234567">
         </div>
       </div>
 
       <div class="alan">
         <label class="baslik" for="hizmet">Bakım Hizmeti <span class="zorunlu">*</span></label>
-        <select id="hizmet" name="hizmet">
-          <option value="" data-fiyat="0">Hizmet seçiniz</option>
-          <option value="Periyodik Bakım" data-fiyat="650">Periyodik Bakım - 650 TL</option>
-          <option value="Fren ve Vites Ayarı" data-fiyat="400">Fren ve Vites Ayarı - 400 TL</option>
-          <option value="Lastik ve İç Lastik Değişimi" data-fiyat="350">Lastik ve İç Lastik Değişimi - 350 TL</option>
-          <option value="Elektrikli Bisiklet Bakımı" data-fiyat="950">Elektrikli Bisiklet Bakımı - 950 TL</option>
+        <!-- Seçeneklerin value değeri hizmetin fiyatıdır -->
+        <select id="hizmet" name="hizmet" required>
+          <option value="">Hizmet seçiniz</option>
+          <option value="650">Periyodik Bakım - 650 TL</option>
+          <option value="400">Fren ve Vites Ayarı - 400 TL</option>
+          <option value="350">Lastik ve İç Lastik Değişimi - 350 TL</option>
+          <option value="950">Elektrikli Bisiklet Bakımı - 950 TL</option>
         </select>
       </div>
 
       <fieldset>
         <legend>Bisikletinizin Türü <span class="zorunlu">*</span></legend>
-        <label class="secenek"><input type="radio" name="tur" value="Şehir"> Şehir</label>
-        <label class="secenek"><input type="radio" name="tur" value="Dağ"> Dağ</label>
-        <label class="secenek"><input type="radio" name="tur" value="Yol"> Yol</label>
-        <label class="secenek"><input type="radio" name="tur" value="Çocuk"> Çocuk</label>
+        <input type="radio" id="turSehir" name="tur" value="Şehir" required>
+        <label for="turSehir">Şehir</label><br>
+        <input type="radio" id="turDag" name="tur" value="Dağ">
+        <label for="turDag">Dağ</label><br>
+        <input type="radio" id="turYol" name="tur" value="Yol">
+        <label for="turYol">Yol</label><br>
+        <input type="radio" id="turCocuk" name="tur" value="Çocuk">
+        <label for="turCocuk">Çocuk</label>
       </fieldset>
 
       <fieldset>
         <legend>Ekstra Hizmetler</legend>
-        <label class="secenek"><input type="checkbox" name="ekstra" value="Yıkama ve Cilalama" data-fiyat="150"> Yıkama ve cilalama (+150 TL)</label>
-        <label class="secenek"><input type="checkbox" name="ekstra" value="Zincir Değişimi" data-fiyat="300"> Zincir değişimi (+300 TL)</label>
-        <label class="secenek"><input type="checkbox" name="ekstra" value="Adresten Alıp Getirme" data-fiyat="200" data-tek="1"> Adresten alıp getirme (+200 TL, tek sefer)</label>
+        <input type="checkbox" id="yikama" name="yikama" value="150">
+        <label for="yikama">Yıkama ve cilalama (+150 TL)</label><br>
+        <input type="checkbox" id="zincir" name="zincir" value="300">
+        <label for="zincir">Zincir değişimi (+300 TL)</label><br>
+        <input type="checkbox" id="getirme" name="getirme" value="200">
+        <label for="getirme">Adresten alıp getirme (+200 TL, tek sefer)</label>
       </fieldset>
 
       <div class="iki-sutun">
         <div class="alan">
           <label class="baslik" for="adet">Bisiklet Sayısı <span class="zorunlu">*</span></label>
-          <input type="number" id="adet" name="adet" min="1" max="10" value="1">
+          <input type="number" id="adet" name="adet" min="1" max="10" value="1" required>
         </div>
         <div class="alan">
           <label class="baslik" for="tarih">Randevu Tarihi <span class="zorunlu">*</span></label>
-          <input type="date" id="tarih" name="tarih">
+          <input type="date" id="tarih" name="tarih" min="2026-01-01" required>
         </div>
         <div class="alan">
           <label class="baslik" for="saat">Saat <span class="zorunlu">*</span></label>
-          <select id="saat" name="saat">
+          <select id="saat" name="saat" required>
             <option value="">Seçiniz</option>
             <option>09:00</option>
             <option>11:00</option>
@@ -94,26 +105,85 @@
 
       <div class="alan">
         <label class="baslik" for="not">Arıza / Not</label>
-        <textarea id="not" name="not" rows="3" placeholder="Örn. arka fren ses yapıyor"></textarea>
+        <textarea id="not" name="not" rows="3" maxlength="300" placeholder="Örn. arka fren ses yapıyor"></textarea>
       </div>
 
       <div class="butonlar">
         <button type="submit" class="btn">Hesapla ve Gönder</button>
         <button type="reset" class="btn ikincil">Temizle</button>
       </div>
-
-      <!-- Sonucun yazılacağı alan -->
-      <output id="sonuc" class="sonuc" for="hizmet adet" aria-live="polite"></output>
     </form>
-  </main>
 
-  <div id="toast" class="toast" role="alert"></div>
+    <!-- Sonuç tablosu: Hesapla butonuna basınca doldurulur -->
+    <h2>Randevu Özeti</h2>
+    <table class="sonuc-tablosu">
+      <tr>
+        <th>Ad Soyad</th>
+        <td id="sonucAd">-</td>
+      </tr>
+      <tr>
+        <th>Bisiklet Türü</th>
+        <td id="sonucTur">-</td>
+      </tr>
+      <tr>
+        <th>Randevu</th>
+        <td id="sonucTarih">-</td>
+      </tr>
+      <tr>
+        <th>Bakım Ücreti</th>
+        <td id="sonucHizmet">-</td>
+      </tr>
+      <tr>
+        <th>Ekstralar</th>
+        <td id="sonucEkstra">-</td>
+      </tr>
+      <tr class="toplam">
+        <th>Toplam</th>
+        <td id="sonucToplam">-</td>
+      </tr>
+    </table>
+    <p id="mesaj"></p>
+  </main>
 
   <footer>
     <p class="hazirlayan">Hazırlayan: Çınar Rüzgar Gezgin</p>
     <p>&copy; 2026 Teker &amp; Zincir Bisiklet (hayali işletme, ödev projesidir)</p>
   </footer>
 
-  <script src="js/randevu.js"></script>
+  <script>
+    function hesapla() {
+      // Formdaki değerleri al
+      let ad = document.getElementById('adSoyad').value;
+      let hizmet = Number(document.getElementById('hizmet').value);
+      let adet = Number(document.getElementById('adet').value);
+      let tarih = document.getElementById('tarih').value;
+      let saat = document.getElementById('saat').value;
+
+      // Seçilen bisiklet türünü bul
+      let tur = '';
+      if (document.getElementById('turSehir').checked) { tur = 'Şehir'; }
+      if (document.getElementById('turDag').checked) { tur = 'Dağ'; }
+      if (document.getElementById('turYol').checked) { tur = 'Yol'; }
+      if (document.getElementById('turCocuk').checked) { tur = 'Çocuk'; }
+
+      // Ekstra hizmetler (yıkama ve zincir her bisiklet için, getirme tek sefer)
+      let ekstra = 0;
+      if (document.getElementById('yikama').checked) { ekstra = ekstra + 150 * adet; }
+      if (document.getElementById('zincir').checked) { ekstra = ekstra + 300 * adet; }
+      if (document.getElementById('getirme').checked) { ekstra = ekstra + 200; }
+
+      let bakimUcreti = hizmet * adet;
+      let toplam = bakimUcreti + ekstra;
+
+      // Sonuç tablosuna yaz
+      document.getElementById('sonucAd').textContent = ad;
+      document.getElementById('sonucTur').textContent = tur + ' bisikleti (' + adet + ' adet)';
+      document.getElementById('sonucTarih').textContent = tarih + ' saat ' + saat;
+      document.getElementById('sonucHizmet').textContent = bakimUcreti + ' TL';
+      document.getElementById('sonucEkstra').textContent = ekstra + ' TL';
+      document.getElementById('sonucToplam').textContent = toplam + ' TL';
+      document.getElementById('mesaj').textContent = 'Teşekkürler ' + ad + ', randevu talebiniz alındı. Sizi arayacağız.';
+    }
+  </script>
 </body>
 </html>
